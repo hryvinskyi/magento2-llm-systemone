@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- How each kind of question is put to a systemone service and read back, under the kind's value -->
+    <type name="Hryvinskyi\LlmSystemOne\Model\Wire\QuestionWires">
+        <arguments>
+            <argument name="wires" xsi:type="array">
+                <item name="yes_no" xsi:type="object">Hryvinskyi\LlmSystemOne\Model\Wire\NoulQuestion</item>
+                <item name="choice" xsi:type="object">Hryvinskyi\LlmSystemOne\Model\Wire\ChoiceQuestion</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        The two providers that speak systemone, as data. Their settings are the fields of the groups
+        provider_jev and provider_systemone_custom in etc/adminhtml/system.xml; the labels and the presentations'
+        descriptions and console hints are source phrases. The settings screens and the usage page show a
+        provider's presentation.
+    -->
+    <type name="Hryvinskyi\Llm\Model\Provider\ProviderRegistry">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="jev" xsi:type="array">
+                    <item name="label" xsi:type="string">Jev</item>
+                    <item name="protocol" xsi:type="string">systemone</item>
+                    <item name="abilities" xsi:type="array">
+                        <item name="decision" xsi:type="string">decision</item>
+                    </item>
+                    <item name="default_endpoint" xsi:type="string">https://jev-ai.pro/api</item>
+                    <item name="default_model" xsi:type="string">jev-latest</item>
+                    <item name="requires_credential" xsi:type="boolean">true</item>
+                    <item name="requires_endpoint" xsi:type="boolean">false</item>
+                    <item name="presentation" xsi:type="array">
+                        <item name="description" xsi:type="string">Answers typed questions with probabilities.</item>
+                        <item name="icon" xsi:type="string">quiz</item>
+                        <item name="sort_order" xsi:type="number">60</item>
+                    </item>
+                </item>
+                <item name="systemone_custom" xsi:type="array">
+                    <item name="label" xsi:type="string">Custom typed-question endpoint</item>
+                    <item name="protocol" xsi:type="string">systemone</item>
+                    <item name="abilities" xsi:type="array">
+                        <item name="decision" xsi:type="string">decision</item>
+                    </item>
+                    <item name="default_endpoint" xsi:type="string"/>
+                    <item name="default_model" xsi:type="string"/>
+                    <item name="requires_credential" xsi:type="boolean">true</item>
+                    <item name="requires_endpoint" xsi:type="boolean">true</item>
+                    <item name="presentation" xsi:type="array">
+                        <item name="description" xsi:type="string">A service that answers typed questions the same way, at an address you choose. Needs a base URL.</item>
+                        <item name="icon" xsi:type="string">dns</item>
+                        <item name="console_hint" xsi:type="string">The key or token your endpoint expects.</item>
+                        <item name="sort_order" xsi:type="number">70</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- The decision adapter and the connection test's request of the systemone protocol -->
+    <type name="Hryvinskyi\Llm\Model\Protocol\ProtocolPool">
+        <arguments>
+            <argument name="decisionProtocols" xsi:type="array">
+                <item name="systemone" xsi:type="object">Hryvinskyi\LlmSystemOne\Model\SystemOneProtocol</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\Llm\Model\Connection\ProbePool">
+        <arguments>
+            <argument name="probes" xsi:type="array">
+                <item name="systemone" xsi:type="object">Hryvinskyi\LlmSystemOne\Model\SystemOneProbe</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- A configuration dump never writes a provider's key into a shared file -->
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="hryvinskyi_llm/provider_jev/credential" xsi:type="string">1</item>
+                <item name="hryvinskyi_llm/provider_systemone_custom/credential" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

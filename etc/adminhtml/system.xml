@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="hryvinskyi_llm">
+            <group id="provider_jev" translate="label comment" sortOrder="100" showInDefault="1">
+                <label>Jev</label>
+                <comment>Answers typed questions with probabilities. Requests go to https://jev-ai.pro/api.</comment>
+                <field id="credential" translate="label comment" type="obscure" sortOrder="10" showInDefault="1">
+                    <label>API key</label>
+                    <comment>Sent only to the endpoint it was saved for, in a request header.</comment>
+                    <backend_model>Hryvinskyi\Llm\Model\Config\Backend\Credential</backend_model>
+                </field>
+            </group>
+            <group id="provider_systemone_custom" translate="label comment" sortOrder="110" showInDefault="1">
+                <label>Custom typed-question endpoint</label>
+                <comment>A service that answers typed questions the way https://jev-ai.pro/api does, at an address you choose.</comment>
+                <field id="endpoint" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Endpoint</label>
+                    <comment><![CDATA[The service's base address, without /v1/systemone: https://host[:port][/path], or http:// to this machine only.]]></comment>
+                    <backend_model>Hryvinskyi\Llm\Model\Config\Backend\Endpoint</backend_model>
+                </field>
+                <field id="model" translate="label comment" type="text" sortOrder="20" showInDefault="1">
+                    <label>Model</label>
+                    <comment>The model the service is asked for.</comment>
+                </field>
+                <field id="credential" translate="label comment" type="obscure" sortOrder="30" showInDefault="1">
+                    <label>API key</label>
+                    <comment>Sent only to the endpoint saved with it, in a request header. After you change the endpoint, enter the key again.</comment>
+                    <backend_model>Hryvinskyi\Llm\Model\Config\Backend\Credential</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
