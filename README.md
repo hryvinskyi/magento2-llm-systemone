@@ -4,7 +4,7 @@ Typed-question services for hryvinskyi/magento2-llm: the systemone protocol, as 
 
 ## What it does
 
-A typed-question service answers questions about a text (yes/no, or one of a set of choices) with probabilities, which the AI module turns into decisions for the features that ask for them. This module speaks the systemone protocol for that ability only; it does not write texts.
+A typed-question service answers questions about a text (yes/no, or one of a set of choices) with probabilities, which the AI module turns into decisions for the features that ask for them. Both SystemOne providers support decisions only. The AI module excludes them from its writing and conversation provider lists.
 
 - **Jev** (`jev`): requests go to `https://jev-ai.pro/api`, model `jev-latest`; enter the API key.
 - **Custom typed-question endpoint** (`systemone_custom`): a service at an address you choose that answers the same protocol; set the endpoint, the model and the key.

@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-llm-systemone",
     "description": "Typed-question services for hryvinskyi/magento2-llm: the systemone protocol, as served by jev-ai.pro and compatible endpoints",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "authors": [
         {

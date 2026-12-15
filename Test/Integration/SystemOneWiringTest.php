@@ -10,8 +10,9 @@ declare(strict_types=1);
 namespace Hryvinskyi\LlmSystemOne\Test\Integration;
 
 use Hryvinskyi\Llm\Api\Data\Ability;
-use Hryvinskyi\Llm\Api\Protocol\ProtocolPoolInterface;
 use Hryvinskyi\Llm\Api\ModelCatalogueInterface;
+use Hryvinskyi\Llm\Api\Protocol\ConversationProtocolPoolInterface;
+use Hryvinskyi\Llm\Api\Protocol\ProtocolPoolInterface;
 use Hryvinskyi\Llm\Api\ProviderPresentationsInterface;
 use Hryvinskyi\Llm\Api\ProviderRegistryInterface;
 use Hryvinskyi\Llm\Model\Connection\ListingPool;
@@ -58,11 +59,15 @@ class SystemOneWiringTest extends TestCase
 
     public function testBothProvidersAreListedForDecisions(): void
     {
-        $forDecision = $this->service(ProviderRegistryInterface::class)->forAbility(Ability::Decision);
+        $registry = $this->service(ProviderRegistryInterface::class);
+        $forDecision = $registry->forAbility(Ability::Decision);
+        $forConversation = $registry->forAbility(Ability::Conversation);
 
         self::assertArrayHasKey('jev', $forDecision);
         self::assertArrayHasKey('systemone_custom', $forDecision);
-        self::assertArrayNotHasKey('jev', $this->service(ProviderRegistryInterface::class)->forDecisionByEstimate());
+        self::assertArrayNotHasKey('jev', $registry->forDecisionByEstimate());
+        self::assertArrayNotHasKey('jev', $forConversation);
+        self::assertArrayNotHasKey('systemone_custom', $forConversation);
     }
 
     public function testTheProtocolPoolAnswersSystemOneForDecisionsOnly(): void
@@ -71,6 +76,7 @@ class SystemOneWiringTest extends TestCase
 
         self::assertInstanceOf(SystemOneProtocol::class, $pool->decision('systemone'));
         self::assertNull($pool->writing('systemone'));
+        self::assertNull($this->service(ConversationProtocolPoolInterface::class)->conversation('systemone'));
     }
 
     public function testTheProbePoolAnswersSystemOneAndNoListingIsDeclared(): void
